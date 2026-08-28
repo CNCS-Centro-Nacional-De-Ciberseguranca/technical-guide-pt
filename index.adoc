@@ -1,22 +1,24 @@
-= Technical Guide
-NC3 Luxembourg <info@nc3.lu>
-v{docdate}
-:Date: 2023-01-31
-:Revision:  0.9
-:description: Technical guide of MONARC
-:keywords: risk-analysis, monarc, technical-guide
+= Guia Técnico
+Centro Nacional de Cibersegurança (CNCS)
+{docdate}
+:Date: 2026-07-09
+:description: Guia de início rápido.
+:keywords: risk-analysis, monarc
 :doctype: book
+:theme: Monarc-theme.yml
+:chapter-signifier: Capítulo
 :compat-mode!:
 :page-layout!:
 :toc: left
-:toclevels: 3
+:toc-title: Índice
+:toclevels: 2
 :sectanchors:
 :sectlinks:
 :sectnums:
 :linkattrs:
-:!webfonts:
-:!icons:
-:source-highlighter: coderay
+:webfonts!:
+:icons: font
+:source-highlighter: highlightjs
 :source-language: asciidoc
 :experimental:
 :stem:
@@ -30,43 +32,58 @@ v{docdate}
 :c: icon:file-text-o[role="blue"]
 :table-caption!:
 :example-caption!:
-:figure-caption!:
+:figure-caption: Figura
+:xrefstyle: full
 :imagesdir: images
 :includedir: _includes
 :underscore: _
 :adp: AsciiDoc Python
 :adr: Asciidoctor
+:revnumber: 1.0
+:notitle:
+:front-cover-image: image:capa.pdf[]
+:back-cover-image: image:contracapa.pdf[]
+
+
 // Refs
-:uri-monarc-fo: https://github.com/monarc-project/MonarcAppFO
-:uri-monarc-bo: https://github.com/monarc-project/MonarcAppBO
-:uri-ng-anr: https://github.com/monarc-project/ng-anr
-:uri-ng-client: https://github.com/monarc-project/ng-client
-:uri-ng-backoffice: https://github.com/monarc-project/ng-backoffice
-:uri-zm-core: https://github.com/monarc-project/zm-core
-:uri-zm-client: https://github.com/monarc-project/zm-client
-:uri-zm-backoffice: https://github.com/monarc-project/zm-backoffice
+:uri-monarc-fo: https://github.com/monarc-project/MonarcAppFO-pt
+:uri-monarc-bo: https://github.com/monarc-project/MonarcAppBO-pt
+:uri-ng-anr: https://github.com/monarc-project/ng-anr-pt
+:uri-ng-client: https://github.com/monarc-project/ng-client-pt
+:uri-ng-backoffice: https://github.com/monarc-project/ng-backoffice-pt
+:uri-zm-core: https://github.com/monarc-project/zm-core-pt
+:uri-zm-client: https://github.com/monarc-project/zm-client-pt
+:uri-zm-backoffice: https://github.com/monarc-project/zm-backoffice-pt
 
 
 
-== Introduction
+[#lista-de-figuras]
+[discrete]
+== Lista de Figuras
 
-=== Purpose
+* <<monarc-architecture-schema>>
 
-This document is intended to administrators of a MONARC instance.
-If you find errors or omissions in this document, please don't hesitate to
-submit an link:https://github.com/monarc-project/technical-guide/issues[issue]
-or open a
-link:https://github.com/monarc-project/technical-guide/pulls[pull request]
-with a fix.
+include::preface.adoc[]
+
+== Introdução
+
+=== Objetivo
+
+Este documento destina-se aos administradores de uma instância do MONARC.
+Se encontrar erros ou omissões neste documento, não hesite em
+submeter uma link:https://github.com/project-monarc-pt/technical-guide-pt/issues[issue]
+ou abrir um
+link:https://github.com/project-monarc-pt/technical-guide-pt/pulls[pull request]
+com uma correção.
 
 
-=== Other documents
+=== Outros documentos
 
 [NOTE]
 ===============================================
-* link:https://www.monarc.lu/documentation/quick-start[*Quick Start*]: Provide a quick start with MONARC.
-* link:https://www.monarc.lu/documentation/user-guide[*User Guide*]: Complete documentation of the tool.
-* link:https://www.monarc.lu/documentation/method-guide[*Method Guide*]: Complete documentation of the method.
+* link:https://www.monarc.lu/documentation/quick-start[*Início Rápido*]: Fornece um arranque rápido com o MONARC.
+* link:https://www.monarc.lu/documentation/user-guide[*Guia do Utilizador*]: Fornece a documentação completa da ferramenta.
+* link:https://www.monarc.lu/documentation/method-guide[*Guia do Método*]: Fornece a documentação completa do método
 ===============================================
 
 include::{includedir}/requirements.adoc[]

@@ -1,24 +1,22 @@
-== Architecture
+== Arquitetura
 
-=== Modules of the project
+=== Módulos do projeto
 
-The source code of MONARC is divided in several modules with dedicated Git
-repositories.
+O código-fonte do MONARC está dividido em vários módulos com repositórios Git
+dedicados.
 
-.Summary of the different modules of the project
-[cols="h,a,a"]
+.Resumo dos diferentes módulos do projeto
+[cols="h,a,a",options="header"]
 |===
-|
-^|**{uri-monarc-fo}[MONARC]**
-^|**{uri-monarc-bo}[Back Office]**
+| ^|link:{uri-monarc-fo}[MONARC] ^|link:{uri-monarc-bo}[Back Office]
 
-| Modules
-| * MonarcCore ({uri-zm-core}[zm-core] in ``vendor/monarc/core``)
-  * MonarcFO ({uri-zm-client}[zm-client] in ``vendor/monarc/frontoffice``)
-| * MonarcCore ({uri-zm-core}[zm-core] in ``vendor/monarc/core``)
-  * MonarcBO ({uri-zm-backoffice}[zm-backoffice] in ``vendor/monarc/backoffice``)
+| *Módulos*
+| * MonarcCore ({uri-zm-core}[zm-core] dentro de ``vendor/monarc/core``)
+  * MonarcFO ({uri-zm-client}[zm-client] dentro de ``vendor/monarc/frontoffice``)
+| * MonarcCore ({uri-zm-core}[zm-core] dentro de ``vendor/monarc/core``)
+  * MonarcBO ({uri-zm-backoffice}[zm-backoffice] dentro de ``vendor/monarc/backoffice``)
 
-| Interfaces (in node_modules/)
+| *Interfaces (em node_modules/)*
 | * {uri-ng-anr}[ng_anr]
   * {uri-ng-client}[ng_client]
 | * {uri-ng-anr}[ng_anr]
@@ -26,48 +24,37 @@ repositories.
 |===
 
 
-=== Global architecture
+=== Arquitetura global
 
-Basically MONARC is composed of two main parts:
+Basicamente, o MONARC é composto por duas partes principais:
 
-* a back office: for the management of the security models, FO servers and
-  clients of MONARC installations;
-* a front office: for the management of the risks analysis. A front office
-  instance can be used without the back office.
+* um __back office__: para a gestão dos modelos de segurança, dos servidores FO e dos clientes das instalações do MONARC;
+* um __front office__: para a gestão das análises de risco. Uma instância de __front office__ pode ser utilizada sem o __back office__.
 
 [NOTE]
 ====
-If you want run your own risk analysis you only need the front office.
-More information about the installation in
-<<_includes/deployment.adoc#monarc,this section>>.
+Se quiser executar a sua própria análise de risco, só precisa do __front office__.
+Mais informações sobre a instalação
+<<instalacao,nesta secção>>.
 ====
 
-The whole architecture includes an additional reverse proxy (**RPX**) and a
-configuration server (**CFG**). It is possible to connect many front offices
-(**FO**) to one back office (**BO**).
-The deployment is managed with link:https://www.ansible.com[ansible].
-More information in the repository of the
-link:https://github.com/monarc-project/ansible-ubuntu[ansible playbook].
+<<<
+  
+A arquitetura completa inclui um proxy inverso adicional (**RPX**) e um servidor de configuração (**CFG**). É possível ligar vários __front offices__ (**FO**) a um __back office__ (**BO**). A implementação é gerida com link:https://www.ansible.com[ansible]. Mais informações no repositório do link:https://github.com/project-monarc-pt/ansible-ubuntu[playbook ansible].
 
 [[monarc-architecture-schema]]
-image::monarc-architecture.png[MONARC Architecture, align="center", scaledwidth="75%"]
+.Arquitetura global do MONARC
+image::monarc-architecture.png[MONARC Architecture, align="center", scaledwidth="70%", pdfwidth=70%]
 
-link:https://github.com/NC3-LU/MOSP[MOSP] is a platform to create, edit
-and share JSON objects.
-The goal is to gather security related JSON objects, in the first place aimed
-to be used with link:https://github.com/monarc-project/MonarcAppFO[MONARC].
-You can use any available schemas in order to create new JSON objects.
-You can have a look at link:https://objects.monarc.lu[official instance] operated
-by link:https://github.com/NC3-LU[NC3]. MONARC instances can directly query
-MOSP in order to update their knowledge base. You can have a look at the
-link:https://www.monarc.lu/documentation/MOSP-documentation/[documentation of MOSP].
+O link:https://github.com/NC3-LU/MOSP[MOSP] é uma plataforma para criar, editar e partilhar objetos JSON. O objetivo é reunir objetos JSON relacionados com a segurança destinados em primeiro lugar a serem utilizados com o link:https://github.com/project-monarc-pt/MonarcAppFO-pt[MONARC].
+Pode utilizar quaisquer esquemas disponíveis para criar novos objetos JSON. Pode consultar a link:https://objects.monarc.lu[instância oficial] operada pelo link:https://github.com/NC3-LU[NC3]. As instâncias do MONARC podem consultar diretamente o MOSP para atualizar a sua base de conhecimento. Pode consultar a link:https://www.monarc.lu/documentation/MOSP-documentation/[documentação do MOSP].
 
-link:https://github.com/monarc-project/stats-service[Stats Service] is an API
-for the collection and processing of stats data from different MONARC instances. 
+O link:https://github.com/project-monarc-pt/stats-service-pt[Stats Service] é uma API para a recolha e o processamento de dados estatísticos de diferentes instâncias do MONARC.
 
-.Example of IPs and FQDNs:
 [NOTE]
 ====
+_Exemplo de IPs e FQDNs:_
+
 * 172.18.14.73 - monarc-rpx.private.your.domain.com - my.monarc.lu
 * 172.18.13.71 - monarc-conf.private.your.domain.com
 * 172.18.13.72 - monarc-master.private.your.domain.com
@@ -75,36 +62,27 @@ for the collection and processing of stats data from different MONARC instances.
 * 172.18.13.74 - monarc-fo02.private.your.domain.com
 ====
 
-In this example, the **FO** server _monarc-fo01_ hosts two distinct databases
-for two clients. An Apache Virtual Host is also configured for each clients. A
-user who wants to do a security analysis with MONARC will access to his MONARC
-account via the address https://my.monarc.lu/formation/
+Neste exemplo, o servidor **FO** _monarc-fo01_ aloja duas bases de dados
+distintas para dois clientes. Está também configurado um Apache Virtual Host
+para cada cliente. Um utilizador que pretenda fazer uma análise de segurança
+com o MONARC acederá à sua conta MONARC através do endereço
+https://my.monarc.lu/formation/
 
-Note that the _common_ database of the **BO** is listening on ``0.0.0.0:3306``.
+Note que a base de dados _common_ do **BO** está à escuta em ``0.0.0.0:3306``.
 
 
 [[TLS-certificate]]
-It is strongly recommended to use a TLS certificate on the reverse proxy in
-order to provide a HTTPS connection between Internet and the reverse proxy. In
-our example, a TLS certificate for my.monarc.lu is used.
+É fortemente recomendado utilizar um certificado TLS no proxy inverso para fornecer uma ligação HTTPS entre a Internet e o proxy inverso. No nosso exemplo, é utilizado um certificado TLS para my.monarc.lu.
 
 
-=== Network requirements
+=== Requisitos de rede
 
-The configuration server (**CFG**) manages the configurations of the back
-office, reverse proxy and different front office(s) via SSH.
+O servidor de configuração (**CFG**) gere as configurações do back office, do proxy inverso e dos diferentes __front office(s)__ através de SSH.
 
-The reverse proxy (**RPX**) should of course be available from Internet. The
-**DNS** is important for the reverse proxy in order to resolve the FQDNs of the
-servers inside the network.
+O proxy inverso(**RPX**) deve, naturalmente, estar disponível a partir da Internet. O **DNS** é importante para o proxy inverso poder resolver os FQDNs dos servidores dentro da rede.
 
-Through the reverse proxy you should be able to contact the **BO** and the
-**FO**s from Internet. No need to able able to contact the configuration server
-from the outside.
+Através do proxy inverso deverá conseguir contactar o **BO** e os **FO** a partir da Internet. Não é necessário conseguir contactar o servidor de configuração a partir do exterior.
 
-The database _common_ of the BO should also be available to the FO servers.
+A base de dados _common_ do *BO* também deve estar disponível para os servidores *FO*.
 
-link:http://www.postfix.org[Postfix] should be installed on the BO and on the
-FO. Indeed, SMTP is used for the account creation and the password recovery.
-The easiest configuration is to set up Postfix for relaying emails through your
-internal mail server (**SMTP**).
+O link:http://www.postfix.org[Postfix] deve estar instalado no *BO* e no *FO*. Efetivamente, o SMTP é utilizado para a criação de contas e a recuperação de palavra-passe. A configuração mais simples consiste em configurar o Postfix para reencaminhar os emails através do seu servidor de correio interno (**SMTP**).

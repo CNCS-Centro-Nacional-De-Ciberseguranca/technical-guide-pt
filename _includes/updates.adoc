@@ -1,7 +1,7 @@
-== Updates
+== Atualizações
 
-Before updating MONARC it is advised to configure database backup.
-For that you need to create a file ``data/backup/credentialsmysql.cnf``:
+Antes de atualizar o MONARC, é aconselhável configurar a cópia de segurança da
+base de dados. Para isso, precisa de criar um ficheiro ``data/backup/credentialsmysql.cnf``:
 
 [source,ini]
 ----
@@ -18,21 +18,21 @@ socket   = /var/run/mysqld/mysqld.sock
 basedir  = /usr
 ----
 
-If this file is not present, a warning message will be displayed during the
-update.
+Se este ficheiro não estiver presente, será apresentada uma mensagem de aviso
+durante a atualização.
 
-=== System update
+=== Atualização do sistema
 
-Keep the software of your distribution up-to-date (Apache, PHP, MariaDB,
-Postfix, etc.). At least the security updates from the GNU/Linux distribution.
+Mantenha o software da sua distribuição atualizado (Apache, PHP, MariaDB,
+Postfix, etc.). Pelo menos as atualizações de segurança da distribuição GNU/Linux.
 
 
-=== MONARC update
+=== Atualização do MONARC
 
-==== Update a single MONARC instance
+==== Atualizar uma única instância do MONARC
 
-If you have already installed MONARC and want to update to a later version, you
-can use the provided script:
+Se já instalou o MONARC e pretende atualizar para uma versão posterior, pode
+utilizar o script fornecido:
 
 
 [source,bash]
@@ -43,36 +43,33 @@ $ sudo systemctl restart apache2.service
 ----
 
 
-Updates from the last stable release of MONARC will be retrieved.
+Serão obtidas as atualizações da última versão estável do MONARC.
 
 
-For more details the script will:
+Para mais detalhes, o script irá:
 
-* backup your databases in case the update fails (if enabled, as explained
-  previously);
-* check the presence of composer and if needed install it;
-* retrieve the new code from the last stable release (master branch):
-** pull updates for module/[MonarcCore, MonarcBO/MonarcFO] via composer;
-** pull updates for node_modules/[ng_anr, ng_backoffice/ng_client].
-* run the appropriate database upgrade scripts;
-* update the translations.
-
-
-Please be aware that by default the update script will run database migrations
-This behavior can be changed by passing the `-b` option to the update script.
+* fazer uma cópia de segurança das suas bases de dados caso a atualização falhe
+  (se ativado, conforme explicado anteriormente);
+* verificar a presença do composer e, se necessário, instalá-lo;
+* obter o novo código da última versão estável (branch master):
+** obter atualizações para module/[MonarcCore, MonarcBO/MonarcFO] via composer;
+** obter atualizações para node_modules/[ng_anr, ng_backoffice/ng_client].
+* executar os scripts de atualização adequados da base de dados;
+* atualizar as traduções.
 
 
-==== Update MONARC when connected to a back office
+Tenha em atenção que, por predefinição, o script de atualização executa migrações da base de dados. Este comportamento pode ser alterado passando a opção `-b` ao script de atualização.
 
-When MONARC is connected to a back office and has been deployed with the
-link:https://github.com/monarc-project/ansible-ubuntu[ansible playbook],
-three steps are required for a full proper update.
 
-1. Update of the back office
-2. Update of MONARC
-3. Update of the configuration server (ansible playbook)
+==== Atualizar o MONARC quando ligado a um __back office__
 
-Always use the *ansible* user.
+Quando o MONARC está ligado a um __back office__ e foi implementado com o link:https://github.com/project-monarc-pt/ansible-ubuntu[playbook ansible], são necessários três passos para uma atualização completa e correta.
+
+1. Atualização do __back office__
+2. Atualização do MONARC
+3. Atualização do servidor de configuração (playbook ansible)
+
+Utilize sempre o utilizador *ansible*.
 
 ===== Back office
 
@@ -103,5 +100,5 @@ $ cd /home/ansible/ansible-ubuntu/
 $ git pull origin master
 ----
 
-If you have any problem you can check the section dedicated to the
-link:https://www.monarc.lu/documentation/common-issues[common issues].
+Se tiver algum problema, pode consultar a secção dedicada aos
+link:https://www.monarc.lu/documentation/common-issues[problemas comuns].

@@ -1,0 +1,14 @@
+= Guia Técnico MONARC
+:notitle:
+
+[.text-center]
+image::CNCS_negativo.png[CNCS,pdfwidth=82mm,align="center"]
+
+[.coverspacer]
+{nbsp}
+
+[.covertitle]
+Guia Técnico
+
+[.coversubtitle]
+Documentação técnica do MONARC

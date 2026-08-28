@@ -1,20 +1,20 @@
-The whole architecture can be deployed with
+A arquitetura completa pode ser implementada com
 link:https://www.ansible.com[ansible].
 
 image::monarc-architecture.png[MONARC Architecture, align="center", scaledwidth="75%"]
 
 
-==== Requirements
+==== Requisitos
 
-* Git and Python on all servers;
-* ansible must be installed on the configuration server;
-* Postfix on the BO and all FO servers (for the password recovery feature
-  of MONARC).
+* Git e Python em todos os servidores;
+* o ansible deve estar instalado no servidor de configuração;
+* Postfix no BO e em todos os servidores FO (para a funcionalidade de
+  recuperação de palavra-passe do MONARC).
 
 
-==== Usage
+==== Utilização
 
-Install ansible on the configuration server and get the playbook for MONARC:
+Instale o ansible no servidor de configuração e obtenha o playbook para o MONARC:
 
 [source,bash]
 ----
@@ -24,37 +24,37 @@ git clone https://github.com/monarc-project/ansible-ubuntu.git
 cd ansible-ubuntu/
 ----
 
-==== Configuration
+==== Configuração
 
-* create a user named *ansible* on each server;
-* generate a SSH key for the user *ansible* on the configuration server:
+* crie um utilizador chamado *ansible* em cada servidor;
+* gere uma chave SSH para o utilizador *ansible* no servidor de configuração:
 [source,bash]
 ----
 ssh-keygen -t rsa -C "your_email@example.com"
 ----
-* copy the public key on the other servers:
+* copie a chave pública para os outros servidores:
 [source,bash]
 ----
 ssh-copy-id ansible@BO
 ssh-copy-id ansible@RPX
 ssh-copy-id ansible@FO
 ----
-* add the user *ansible* in the *sudo* group:
+* adicione o utilizador *ansible* ao grupo *sudo*:
 [source,bash]
 ----
 sudo usermod -aG sudo ansible
 ----
-* add the user *www-data* in the *ansible* group:
+* adicione o utilizador *www-data* ao grupo *ansible*:
 [source,bash]
 ----
 sudo usermod -aG ansible www-data
 ----
-* give the permission to ansible to use sudo without password:
+* conceda permissão ao ansible para utilizar o sudo sem palavra-passe:
 [source,bash]
 ----
 echo 'ansible ALL=(ALL:ALL) NOPASSWD:ALL' >> /etc/sudoers
 ----
-* create a file _inventory/hosts_:
+* crie um ficheiro _inventory/hosts_:
 [source,ini]
 ----
 [dev]
@@ -88,26 +88,26 @@ bourlalias="monarcbo"
 localDNS="example.net"
 ----
 
-The variable *monarc_sql_password* is the password for the SQL database on
-the BO.
+A variável *monarc_sql_password* é a palavra-passe da base de dados SQL no
+BO.
 
-* finally, launch ansible:
+* por fim, inicie o ansible:
 [source,bash]
 ----
 cd playbook/
 ansible-playbook -i ../inventory/ monarc.yaml --user ansible
 ----
 
-ansible will install and configure the back office, the front office and the
-reverse proxy. Consequently the configuration server should be able to contact
-these servers through SSH.
+o ansible irá instalar e configurar o __back office__, o __front office__ e o
+proxy inverso. Consequentemente, o servidor de configuração deve conseguir
+contactar estes servidores através de SSH.
 
 
-You will find more information
-link:https://github.com/monarc-project/ansible-ubuntu[in the ansible playbook].
+Encontrará mais informações
+link:https://github.com/monarc-project/ansible-ubuntu[no playbook ansible].
 
 
-==== Launch ansible periodically with cron
+==== Iniciar o ansible periodicamente com o cron
 
 [source,bash]
 ----
@@ -116,15 +116,14 @@ $ crontab -l
 */30 * * * * /home/ansible/ansible-ubuntu/playbook/update.sh /home/ansible/ansible-ubuntu BO
 ----
 
-This cron task should be launched on the configuration server by the *ansible*
-user.
+Esta tarefa cron deve ser iniciada no servidor de configuração pelo utilizador *ansible*.
 
-If a new client is created via the web interface of the back office, this task
-will instantiate a new MONARC instance (new database, new Apache VirtualHost
-and eventually a new server) for the newly created client.
+<<<
+  
+Se um novo cliente for criado através da interface web do __back office__, esta tarefa irá instanciar uma nova instância do MONARC (nova base de dados, novo Apache VirtualHost e, eventualmente, um novo servidor) para o cliente recém-criado.
 
 
-==== Update the ansible playbook
+==== Atualizar o playbook ansible
 
 [source,bash]
 ----

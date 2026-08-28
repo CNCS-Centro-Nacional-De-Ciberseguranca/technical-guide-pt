@@ -1,71 +1,66 @@
-== Requirements
+== Requisitos
 
-=== System and software
+=== Sistema e software
 
-The deployment of MONARC is mainly tested on Ubuntu 18.04 LTS.
-In order to install MONARC you will need the following requirements:
+A instalação do MONARC é testada principalmente em Ubuntu 22.04+ LTS e Rocky Linux.
+Para instalar o MONARC vai precisar dos seguintes requisitos:
 
 * Git;
-* PHP (version 7.4):
-** PHP libraries are managed with link:https://getcomposer.org[composer];
+* PHP (versão 8.1):
+** As bibliotecas PHP são geridas com o link:https://getcomposer.org[composer];
 * JavaScript:
-** JavaScript libraries are managed with link:https://www.npmjs.com[npm];
+** As bibliotecas JavaScript são geridas com o link:https://www.npmjs.com[npm];
 * Apache 2;
 * MariaDB.
 
-Postfix, or an equivalent software, is required for the account creation and
-password recovery features.
+O Postfix, ou um software equivalente, é necessário para as funcionalidades de
+criação de contas e de recuperação de palavra-passe.
 
-You will find more details about the installation
-link:https://github.com/monarc-project/MonarcAppFO/tree/master/INSTALL[here].
+Encontrará mais detalhes sobre a instalação link:https://github.com/project-monarc-pt/MonarcAppFO-pt/tree/master/INSTALL[aqui].
 
 
-=== Specifications by server
+=== Especificações por servidor
 
-.Minimum requirements
+.Requisitos mínimos
 [cols="h,a,a,a,a"]
 |===
-| ^| Back office ^|MONARC ^|Reverse proxy ^|Configuration server
+| ^| Back office ^|MONARC ^|Proxy inverso ^|Servidor de configuração
 
-| Number of vCPU
+| *Número de vCPU*
 ^| 4
 ^| 4
-.3+| Not that powerful.
+.3+| Não muito exigente.
 
-But all connections (for the BO and FOs) will go through it.
-.3+| Not that powerful.
+Mas todas as ligações (para o BO e os FO) passarão por ele.
+.3+| Não muito exigente.
 
-Mainly used for the creation of clients on the different FOs.
+Utilizado principalmente para a criação de clientes nos diferentes FO.
 
-| RAM (GB)
+| *RAM (GB)*
 ^| 4
 ^| 16
 
-| HDD (GB)
+| *HDD (GB)*
 ^| 20
 ^| 50
 
 |===
 
-Of course these values are minimum requirements. MONARC can be installed
-on a Raspberry Pi.
-It is always better to forecast more memory and disk space for MONARC
-(front office) since it will host the data of the analysis.
+Naturalmente, estes valores são requisitos mínimos. O MONARC pode ser instalado
+num Raspberry Pi.
+É sempre preferível prever mais memória e espaço em disco para o MONARC
+(__front office__), uma vez que este irá alojar os dados da análise.
 
 
-=== Network
+=== Rede
 
-The deployment on the different servers requires an Internet connection since
-the updates are retrieved from our GitHub repositories. If this is hardly
-possible in your environment due to an internal policy, you need to configure a
-proxy in order to access to Internet. This is an important requirement since all
-MONARC updates, including security updates, are provided from the Git
-repositories.
+A instalação nos diferentes servidores requer uma ligação à Internet, uma vez que as atualizações são obtidas a partir dos nossos repositórios GitHub. Se isto for dificilmente possível no seu ambiente devido a uma política interna, precisa de configurar um proxy para aceder à Internet. Este é um requisito importante, uma vez que todas as atualizações do MONARC, incluindo as atualizações de segurança, são fornecidas a partir dos repositórios Git.
 
-The link:https://github.com/monarc-project/ansible-ubuntu[ansible playbook]
-also needs an Internet connection in order to dynamically deploy new clients.
+<<<
 
-The servers (or the proxy) should be able to contact:
+O link:https://github.com/project-monarc-pt/ansible-ubuntu[playbook ansible] também precisa de uma ligação à Internet para implementar dinamicamente novos clientes.
+
+Os servidores (ou o proxy) devem conseguir contactar:
 
 * github.com
 * api.github.com
@@ -79,8 +74,7 @@ The servers (or the proxy) should be able to contact:
 * APT repositories
 
 
-To make the different servers use the proxy, specify the address of your proxy
-in the file ``/home/ansible/.bash_profile``. For example:
+Para que os diferentes servidores utilizem o proxy, especifique o endereço do seu proxy no ficheiro ``/home/ansible/.bash_profile``. Por exemplo:
 
 [source,bash]
 ----
@@ -88,15 +82,13 @@ export http_proxy=http://proxy.your.domain.com:4128
 export https_proxy=http://proxy.your.domain.com:4128
 ----
 
-=== TLS certificate
+=== Certificado TLS
 
-Is is strongly advised to use a TLS certificate.
+É fortemente aconselhado utilizar um certificado TLS.
 
-In the case you are using MONARC with a back office you can set
-the certificate on the reverse proxy. The ansible playbook is
-compatible Let's Encrypt auto-renew certificates.
-You will find more information
-link:https://github.com/monarc-project/ansible-ubuntu[in the ansible playbook].
+Caso esteja a utilizar o MONARC com um __back office__, pode definir o certificado no proxy inverso. O playbook ansible é compatível com os certificados de renovação automática Let's Encrypt.
+Encontrará mais informações
+link:https://github.com/project-monarc-pt/ansible-ubuntu[no playbook ansible].
 
-If you are not using a back office you can simply configure
-the certificate on the front office server.
+Se não estiver a utilizar um __back office__, pode simplesmente configurar
+o certificado no servidor __front office__.

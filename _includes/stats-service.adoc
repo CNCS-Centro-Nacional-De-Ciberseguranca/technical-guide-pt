@@ -1,46 +1,42 @@
 == Stats Service
 
-*Stats Service* is a service that helps Monarc applications aggregate statistics from its different instances
-and serves Monarc applications with the data, plain or transformed to different formats for the charts' views.
-The stats, displayed in the Monarc Front Office local user interface on Global Dashboard tab, is called *Local Instance Statistics*.
+O _Stats Service_ é um serviço que ajuda as aplicações Monarc a agregar estatísticas das suas diferentes instâncias e fornece às aplicações Monarc os dados, em bruto ou transformados em diferentes formatos para as vistas de gráficos.
+As estatísticas, apresentadas na interface local do utilizador do Monarc __Front Office__ no separador _Dashboard Global_, designam-se por _Local Instance Statistics_.
 
-Different installations of Stats Service can also share the statistics to the *Global Statistics* (link:https://dashboard.monarc.lu[*Monarc dashboard*])
-that can be used for the community and future weather forecast.
-The shared data do not have an identification of Monarc Front Office instance.
+Diferentes instalações do _Stats Service_ também podem partilhar as estatísticas para as _Global Statistics_ (link:https://dashboard.monarc.lu[_Monarc dashboard_]) que podem ser utilizadas pela comunidade e para futuras previsões do estado das ameaças.
+Os dados partilhados não contêm qualquer identificação da instância do Monarc __Front Office__.
 
-An architecture of Monarc Front Offices and Back Offices instance(s) communicated with Stats Service(s) and Global Statistics can be found link:https://www.monarc.lu/documentation/stats-service/master/architecture.html[*here*].
+Uma arquitetura das instâncias dos Monarc __Front Offices__ e __Back Offices__ em comunicação com o(s) _Stats Service(s)_ e as _Global Statistics_ pode ser consultada link:https://www.monarc.lu/documentation/stats-service/master/architecture.html[aqui].
 
 
-=== Installation of the Stats Service
+=== Instalação do Stats Service
 
-Depends on the Monarc project infrastructure the Stats Service can be installed in different places.
+Dependendo da infraestrutura do projeto Monarc, o _Stats Service_ pode ser instalado em diferentes locais.
 
-In case if the Monarc installation has a Back Office instance, which means that you most probably have multiple Front Office instances,
-it is recommended to install Stats Service on the same server where the Back Office app is installed.
-The reason is that all the Front Office instances as well as Back Office need to be able to communicate with Stats Service.
-But having a separate (virtual) server for StatsService is also a good solution.
+Caso a instalação do Monarc tenha uma instância de __Back Office__, o que significa que muito provavelmente tem várias instâncias de __Front Office__, é recomendado instalar o _Stats Service_ no mesmo servidor onde a aplicação __Back Office__ está instalada.
+A razão é que todas as instâncias de __Front Office__, bem como o __Back Office__, precisam de conseguir comunicar com o _Stats Service_.
+Mas ter um servidor (virtual) separado para o _Stats Service_ também é uma boa solução.
 
-The installation instructions as well as system requirements can be found link:https://www.monarc.lu/documentation/stats-service/master/installation.html[here].
-Stats Service project is available on link:https://github.com/monarc-project/stats-service[GitHub].
+As instruções de instalação, bem como os requisitos do sistema, podem ser consultados link:https://www.monarc.lu/documentation/stats-service/master/installation.html[aqui].
+O projeto _Stats Service_ está disponível na ligação:https://github.com/project-monarc-pt/stats-service[GitHub].
 
 
-=== Accounts on the Stats Service
+=== Contas no Stats Service
 
-In order to send and get the statistics to/from the Stats Service you need to create accounts for each of your Front Office instances.
+Para enviar e obter as estatísticas de/para o _Stats Service_, precisa de criar contas para cada uma das suas instâncias de __Front Office__.
 
-`Note`. This operation is done by link:https://github.com/monarc-project/ansible-ubuntu/blob/master/playbook/monarcbo/tasks/main.yaml#L199[ansible],
-but in case of installations of only Front Office instance(s) or if ansible is not used, the process can be done manually.
+`Nota`. Esta operação é feita pelo link:https://github.com/project-monarc-pt/ansible-ubuntu/blob/master/playbook/monarcbo/tasks/main.yaml#L199[ansible], mas no caso de instalações apenas com instância(s) de __Front Office__ ou se o ansible não for utilizado, o processo pode ser feito manualmente.
 
-There is a console command to create an account, needs to be executed from your Stats Service home folder:
+Existe um comando de consola para criar uma conta, que deve ser executado a partir da pasta home do seu _Stats Service_:
 
 [source,bash]
 ----
   contrib/create_client.sh {YourClientName}
 ----
 
-where {YourClientName} is a name of your Front Office instance.
+onde {YourClientName} é o nome da sua instância de __Front Office__.
 
-The output should contain the following lines (for example):
+O resultado deverá conter as seguintes linhas (por exemplo):
 [source,text]
 ----
   ~/stats-service$ contrib/create_client.sh NC3
@@ -51,25 +47,25 @@ The output should contain the following lines (for example):
   Created at: 2021-01-01 12:51:18.776037
 ----
 
-=== Configuration of Front Office instance
+=== Configuração da instância de __Front Office__
 
-`Note`. Ansible does the job for us, the configuration is needed when it is not used.
+`Nota`. O Ansible faz o trabalho por nós; a configuração só é necessária quando este não é utilizado.
 
-When the client is created on Stats Service side, the generated token need to be set in the Front Office(es) configuration
-link:https://github.com/monarc-project/MonarcAppFO/blob/master/config/autoload/local.php.dist#L81[file](s).
+Quando o cliente é criado do lado do _Stats Service_, o token gerado precisa de ser definido no(s)
+link:https://github.com/project-monarc-pt/MonarcAppFO-pt/blob/master/config/autoload/local.php.dist#L81[ficheiro](s) de configuração do(s) __Front Office__.
 
-The other option to be setup is the Stats Service link:https://github.com/monarc-project/MonarcAppFO/blob/master/config/autoload/local.php.dist#L80[baseUrl].
-The value depends on its installation and can be, for instance, an ip address of the Back Office server. The default port is 5005.
+A outra opção a configurar é o link:https://github.com/project-monarc-pt/MonarcAppFO-pt/blob/master/config/autoload/local.php.dist#L80[baseUrl] do _Stats Service_.
+O valor depende da sua instalação e pode ser, por exemplo, um endereço ip do servidor __Back Office__. A porta predefinida é 5005.
 
 
-=== Configuration of the cronjob
+=== Configuração do cronjob
 
-The user, under which the crontab is executed, should have read and execute permissions to the following files:
+O utilizador sob o qual o crontab é executado deve ter permissões de leitura e execução sobre os seguintes ficheiros:
 
 * `/var/lib/monarc/fo/scripts/collect-stats-for-all-clients.sh`
 * `/var/lib/monarc/fo/vendor/monarc/frontoffice/bin/console`
 
-`Note`. The permissions are set by ansible during the deployment process, but in case if ansible is not used, then permissions can be set like:
+`Nota`. As permissões são definidas pelo ansible durante o processo de implementação, mas caso o ansible não seja utilizado, as permissões podem ser definidas assim:
 
 [source,bash]
 ----
@@ -77,38 +73,38 @@ The user, under which the crontab is executed, should have read and execute perm
   chmod 755 /var/lib/monarc/fo/vendor/monarc/frontoffice/bin/console`
 ----
 
-The cronjob needs to be scheduled on daily base to have a precise stats data evolution and changes.
+O cronjob deve ser agendado diariamente para obter uma evolução e um histórico de alterações precisos dos dados estatísticos..
 
-It is possible to create a cronjob file (name can be e.g. stats-collector) in the directory `/var/etc/cron.d/` with the following content:
+É possível criar um ficheiro de cronjob (o nome pode ser, por exemplo, stats-collector) no diretório `/var/etc/cron.d/` com o seguinte conteúdo:
 
 [source,bash]
 ----
   05 00 * * * www-data /var/lib/monarc/fo/bin/console monarc:collect-stats >> /var/log/crontab/collect-stats.log
 ----
 
-In case of multiple Front Office instances:
+No caso de várias instâncias de __Front Office__:
 
 [source,bash]
 ----
   05 00 * * * www-data /var/lib/monarc/fo/scripts/collect-stats-for-all-clients.sh >> /var/log/crontab/collect-stats.log
 ----
 
-Or modify the crontab for a particular user (e.g. www-data): `sudo -u www-data crontab -e`
+Ou modifique o crontab para um utilizador específico (por exemplo, www-data): `sudo -u www-data crontab -e`
 [source,bash]
 
 ----
   05 00 * * * /var/lib/monarc/fo/bin/console monarc:collect-stats >> /var/log/crontab/collect-stats.log
 ----
 
-In case of multiple Front Office instances:
+No caso de várias instâncias de __Front Office__:
 
 [source,bash]
 ----
   05 00 * * * /var/lib/monarc/fo/scripts/collect-stats-for-all-clients.sh >> /var/log/crontab/collect-stats.log
 ----
 
-To be able to log the stats collection output, needs to be created the file in log directory with the write permissions for the user,
-which executes the cronjob:
+Para poder registar o resultado da recolha de estatísticas, é necessário criar o ficheiro no diretório de logs com permissões de escrita para o utilizador
+que executa o cronjob:
 
 [source,bash]
 ----
@@ -118,34 +114,34 @@ which executes the cronjob:
 ----
 
 
-=== Recommendations
+=== Recomendações
 
-It is recommended to test the integration between Front Office and Stat Service by executing the same command scheduled in the crontab:
+Recomenda-se testar a integração entre o __Front Office__ e o _Stats Service_ executando o mesmo comando agendado no crontab:
 
 [source,bash]
 ----
   /var/lib/monarc/fo/bin/console monarc:collect-stats
 ----
 
-In case of multiple Front Office instances:
+No caso de várias instâncias de __Front Office__:
 
 [source,bash]
 ----
   /var/lib/monarc/fo/scripts/collect-stats-for-all-clients.sh >> /var/log/crontab/collect-stats.log
 ----
 
-As an output in the log file `collect-stats.log` should be list of UUIDs of analyses, the statistics collected for and sent to Stats Service.
+Como resultado, no ficheiro de log `collect-stats.log` deverá constar a lista de UUIDs das análises para as quais as estatísticas foram recolhidas e enviadas para o _Stats Service_.
 
-=== Challenges
+=== Desafios
 
-In case if your Front Office and Stats Service installed on different physical or virtual servers and there is a proxy configuration,
-you need to be sure that the internal connection goes directly.
-The user, which executes the cronjob, can have no-proxy environment setting, as far as it's not needed for internal communication.
+Caso o seu __Front Office__ e o _Stats Service_ estejam instalados em servidores físicos ou virtuais diferentes e exista uma configuração de proxy,
+precisa de garantir que a ligação interna é feita diretamente.
+O utilizador que executa o cronjob pode ter uma definição de ambiente no-proxy, uma vez que esta não é necessária para a comunicação interna.
 
-The servers connectivity can be traced with the network monitoring.
+A conectividade entre os servidores pode ser rastreada com a monitorização de rede.
 
 
-=== Global Dashboard on Stats Service
+=== Dashboard Global no Stats Service
 
-In order to make the web interface of Global Dashboard on Stats Service accessible, should be configured a virtual host and proxy settings to forward the particular requests to the service.
-It can be configured the same way as your Back Office instance access.
+Para tornar acessível a interface web do _Dashboard Global_ no _Stats Service_, deve configurar-se um virtual host e definições de proxy para reencaminhar os pedidos específicos para o serviço.
+Pode ser configurado da mesma forma que o acesso à sua instância de __Back Office__.
